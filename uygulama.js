@@ -136,7 +136,7 @@ const modelAdi = (t, x, k) => { const m = M(t, x.op); const es = k.filter(q => q
 /* ---------- PARÇALAR ---------- */
 let cizTakim = null; // sayfası çizilen takım; OP işareti yalnızca kendi takımının sayfasında çıkar
 const opNeden = (id) => cizTakim && cizTakim.op && cizTakim.op[id];
-const opIz = (id) => opNeden(id) ? '<span class="opiz"><span aria-hidden="true">OP</span><span class="gizli">Topluluğun favorisi</span></span>' : '';
+const opIz = (id) => opNeden(id) ? '<span class="opiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z"/></svg><span class="gizli">Topluluğun favorisi</span></span>' : '';
 const kuralBul = (k) => { const i = KT.silahKurallari.findIndex(r => r.d.test(k)); return i < 0 ? null : { i, r: KT.silahKurallari[i], x: (k.match(KT.silahKurallari[i].d) || []) }; };
 const hareketTr = { 'Dash': 'Dash (3")', 'Reposition': 'Reposition (yürüyüş)' };
 function kuralOz(k, alan = 'k') {
@@ -180,7 +180,7 @@ function kart(r, a = {}) {
   }
   return `<div class="kart ${bitti ? (strat ? 'secili' : 'kullanildi') : ''}" ${ac ? 'data-acik' : ''}><details data-k="${key}" ${ac ? 'open' : ''}><summary>${opk ? opIz(r.id) : ''}<h3>${kac(r.ad)}<small>${kac(r.tr)}</small></h3><p class="oz">${kisa(r.k)}</p>
   ${a.kaynak || (kez && !kezli) || a.ap !== undefined ? `<div style="margin-top:7px">${a.kaynak ? `<span class="etiket ${a.cp !== undefined ? 'cp' : ''}">${kac(a.kaynak)}</span>` : ''}${a.ap !== undefined ? `<span class="etiket">${a.ap} AP</span>` : ''}${kez && !kezli ? `<span class="etiket">${kez}</span>` : ''}</div>` : ''}</summary>
-  <div class="ayrinti">${yaz(r.t, r.ad)}${r.ip ? `<div class="ipucu"><b>İpucu:</b> ${bagla(kisa(r.ip), r.ad)}</div>` : ''}${opk ? `<p class="kucuk soluk" style="margin:10px 0 0"><b>Neden OP?</b> ${kac(opk)}</p>` : ''}</div></details>${ey ? `<div class="eylem">${ey}</div>` : ''}</div>`;
+  <div class="ayrinti">${yaz(r.t, r.ad)}${r.ip ? `<div class="ipucu"><b>İpucu:</b> ${bagla(kisa(r.ip), r.ad)}</div>` : ''}${opk ? `<p class="kucuk soluk" style="margin:10px 0 0"><b>Neden yıldızlı?</b> ${kac(opk)}</p>` : ''}</div></details>${ey ? `<div class="eylem">${ey}</div>` : ''}</div>`;
 }
 const ipucu = (t) => t ? `<div class="ipucu"><b>İpucu:</b> ${bagla(kisa(t))}</div>` : '';
 const serit = (t, ic, geri = '', gyaz = 'Takımlar') => `<header class="serit"><div><a class="geri" href="#${geri}" style="text-decoration:none">${gyaz}</a><div class="kimlik">${amblem(t.id)}<div><h1 style="font-size:clamp(26px,7vw,38px)">${kac(t.ad)}</h1><p style="margin:4px 0 0;line-height:1.35">${ic}</p></div></div></div></header>`;
@@ -260,7 +260,7 @@ sayfa.kur = () => {
   <div class="ikili"><button class="dugme" data-a="hazir">Hazır kadro kur</button><a class="dugme ${S.oyun ? 'ana' : ''}" style="text-decoration:none" href="#bak-${t.id}-karsi">Rakibim bu takım</a></div>
   <div class="kart" style="margin-top:12px" ${ipa ? 'data-acik' : ''}><details data-k="${ipk}" ${ipa ? 'open' : ''}><summary><h3>Bu takım nasıl oynanır?</h3><p class="oz">${t.nasil.length} kısa ipucu</p></summary><div class="ayrinti" style="padding-block:2px"><ol class="adimlar">${t.nasil.map(q => `<li>${bagla(kisa(q))}</li>`).join('')}</ol></div></details></div>
   <div class="bolum"><h2>Hangi modellerle oynayacaksın?</h2><b>${d.kadro.length}/${t.sayi}</b></div>
-  <p>${kac(t.kadroKural)} Oyunda yalnızca seçtiklerinin silahlarını ve kurallarını görürsün.</p>${t.op ? '<p class="soluk kucuk">Köşesinde silik <b>OP</b> yazanlar, rehberlerin en çok önerdiği güçlü seçenekler. Zorunlu değil. Nedenini "Bak" ile görebilirsin.</p>' : ''}
+  <p>${kac(t.kadroKural)} Oyunda yalnızca seçtiklerinin silahlarını ve kurallarını görürsün.</p>${t.op ? '<p class="soluk kucuk">Köşesinde minik yıldız olanlar, rehberlerin en çok önerdiği güçlü seçenekler. Zorunlu değil. Nedenini "Bak" ile görebilirsin.</p>' : ''}
   ${L.length ? `<div class="liste iki">${L.map(satir).join('')}</div><div style="height:14px"></div>` : ''}<div class="liste iki">${D.map(satir).join('')}</div>
   ${t.taktikler ? `<div class="bolum"><h2>Chapter Tactics</h2></div>${tacSec(0, 'Ana özellik', 'Bütün takımda, bütün savaş geçerli.')}${tacSec(1, 'İkincil özellik', 'Bu da bütün takımda. Adaptive Tactics ploy\'uyla değiştirilebilir.')}${d.kadro.some(x => M(t, x.op).ektaktik) ? tacSec(2, 'Çavuşun ek özelliği', 'Yalnızca çavuşun kazanır.') : ''}` : ''}
   ${t.kustom && d.kadro.some(x => x.op === 'nob') ? `<div class="kutu2"><h3>${t.kustom.ad}</h3><div class="sira">${t.kustom.sec.map(k => `<button class="tus" data-a="kustom" data-s="${k}" aria-pressed="${d.kustom === k}">${k}</button>`).join('')}</div></div>` : ''}
@@ -580,8 +580,8 @@ const eylem = {
   uzakmodel: (e) => { const { p, i } = e.dataset; const bul = () => { const o = OY[p]?.oyun, x = o?.kadro[+i]; return x && { o, x, t: T[o.takim] }; }; const q = bul(); if (!q) return; ac(M(q.t, q.x.op).ad, () => { const z = bul(); return z ? modelIcerik(z.t, M(z.t, z.x.op), z.x, z.o, true) : '<p>Oyuncu ayrıldı.</p>'; }, q.t.id); pencere.canli = 1; },
   terim: (e) => terimAc(e), kapat, git: (e) => { git(e.dataset.h); },
   kur: (e) => { const t = e.dataset.t; taslakAc(t); sakla(); git('kur'); },
-  modelbak: (e) => { const t = T[e.dataset.t], m = M(t, e.dataset.m); ac(m.ad, () => `<p class="soluk" style="margin:0">${kac(m.tr)}. ${kac(m.rol)}.</p>${opNeden(m.id) ? `<p style="margin:8px 0 0"><b>Neden OP?</b> ${kac(opNeden(m.id))}</p>` : ''}${modelIcerik(t, m)}`, t.id); },
-  ekipbak: (e) => { const t = T[S.taslak.takim], q = [...t.ekipman, ...KT.ekipman].find(z => z.id === e.dataset.m); ac(q.ad, () => `<p class="soluk" style="margin:0 0 8px">${kac(q.tr)}</p><p><b>${kisa(q.k)}</b></p>${yaz(q.t, q.ad)}${ipucu(q.ip)}${opNeden(q.id) ? `<p style="margin:12px 0 0"><b>Neden OP?</b> ${kac(opNeden(q.id))}</p>` : ''}`, t.id); },
+  modelbak: (e) => { const t = T[e.dataset.t], m = M(t, e.dataset.m); ac(m.ad, () => `<p class="soluk" style="margin:0">${kac(m.tr)}. ${kac(m.rol)}.</p>${opNeden(m.id) ? `<p style="margin:8px 0 0"><b>Neden yıldızlı?</b> ${kac(opNeden(m.id))}</p>` : ''}${modelIcerik(t, m)}`, t.id); },
+  ekipbak: (e) => { const t = T[S.taslak.takim], q = [...t.ekipman, ...KT.ekipman].find(z => z.id === e.dataset.m); ac(q.ad, () => `<p class="soluk" style="margin:0 0 8px">${kac(q.tr)}</p><p><b>${kisa(q.k)}</b></p>${yaz(q.t, q.ad)}${ipucu(q.ip)}${opNeden(q.id) ? `<p style="margin:12px 0 0"><b>Neden yıldızlı?</b> ${kac(opNeden(q.id))}</p>` : ''}`, t.id); },
   modelsec: (e) => { const d = S.taslak, t = T[d.takim], m = M(t, e.dataset.m), i = d.kadro.findIndex(x => x.op === m.id);
     if (i >= 0) d.kadro.splice(i, 1); else { if (m.lider) d.kadro = d.kadro.filter(x => !M(t, x.op).lider); if (m.gravis) d.kadro = d.kadro.filter(x => !M(t, x.op).gravis); d.kadro.push(yeniKayit(t, m.id)); }
     const y = d.kadro.length > t.sayi; guncelle(); if (y) bildir(kadroSorunu(d)); },
