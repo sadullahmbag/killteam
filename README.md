@@ -21,7 +21,7 @@ Altı takım (Deathwatch, Angels of Death, Exaction Squad, Legion of the Damned,
 - `cevrimici.js`: kodla ortak masa
 - `uygulama.js`, `stil.css`: arayüz
 
-Bir kural güncellenince ilgili veri dosyasındaki satırı değiştir, dosyayı GitHub'a yeniden yükle.
+Bir kural güncellenince ilgili veri dosyasındaki satırı değiştir, `index.html` içindeki bütün `?v=` sayılarını ve `sw.js` içindeki `killteam-` sayısını birer artır, sonra değişen dosyaları GitHub'a yeniden yükle. Böylece herkes yeni sürümü hemen görür.
 
 ## Notlar
 
